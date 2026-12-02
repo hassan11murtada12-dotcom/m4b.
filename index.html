@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثانوية المتفوقين الأولى للبنين — النجف الأشرف | بوابة الشعبة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0e2447;
+      --navy-2: #163668;
+      --gold: #d4a017;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #556276;
+      --line: #dbe3ee;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --shadow: 0 10px 28px rgba(14, 36, 71, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .num, table, input[type="number"] {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+    }
+
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    .banner-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .banner-top-line { font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; }
+    .banner-school { font-size: 26px; font-weight: 900; line-height: 1.3; margin-bottom: 6px; }
+    .banner-sub { font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 14px; }
+
+    .monitor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 160, 23, 0.65);
+      color: #fde68a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .login-card { max-width: 540px; margin: 0 auto 20px; padding: 22px; }
+
+    .login-head {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .login-head h2 { font-size: 20px; font-weight: 900; }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-btn {
+      font-family: 'Cairo', sans-serif;
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.15s ease;
+    }
+
+    .role-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .input-label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+
+    .code-field {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .code-field:focus { outline: none; border-color: var(--navy); }
+
+    .btn-primary-navy {
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary-navy:hover { background: var(--navy-2); }
+
+    .err-box {
+      display: none;
+      margin-top: 10px;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quick-nav-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .quick-nav-title { font-size: 15px; font-weight: 900; margin-bottom: 12px; color: #fde68a; }
+
+    .quick-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .btn-gold {
+      font-family: 'Cairo', sans-serif;
+      background: var(--gold);
+      color: #111827;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-nav-dark {
+      font-family: 'Cairo', sans-serif;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-soft {
+      font-family: 'Cairo', sans-serif;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger-soft {
+      font-family: 'Cairo', sans-serif;
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      font-family: 'Cairo', sans-serif;
+      background: #15803d;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .user-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 900;
+      margin: 6px 0;
+    }
+
+    .avatar-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      font-family: 'Cairo', sans-serif;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+      background: #eff6ff;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .section-title { font-size: 17px; font-weight: 900; color: var(--ink); }
+    .section-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #fff; }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: right; font-weight: 800; }
+    th { background: #f8fafc; color: var(--ink); font-weight: 900; }
+
+    .inline-grade-inp {
+      width: 78px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .sched-inp {
+      width: 125px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    .empty-box {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #fafbfd;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      background: #fff;
+    }
+
+    .item-card {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+
+    .footer-card {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      border-top: 3px solid var(--gold);
+      margin-top: 18px;
+    }
+
+    .footer-main { font-size: 14px; font-weight: 900; color: #fde68a; }
+    .footer-sub { font-size: 12.5px; color: #e2e8f0; margin-top: 2px; }
+
+    #portalWorkspace, #monitorQuickNav, #roleTabs, #teacherPanel, #adminPanel, #monitorEditorPanel, #secretCodesSection, #studentViewCard {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="banner-header">
+      <div class="banner-top-line">جمهورية العراق • وزارة التربية | المديرية العامة للتربية في محافظة النجف الأشرف</div>
+      <div class="banner-school">ثانوية المتفوقين الأولى للبنين</div>
+      <div class="banner-sub">الصف الرابع العلمي — شعبة ( ب ) | العام الدراسي 2026–2027</div>
+      <div class="monitor-pill">🏅 إنجاز المراقب: حسن مجتبى محمد علي يحيى</div>
+    </header>
+
+    <section id="loginCard" class="card login-card">
+      <div class="login-head">
+        <div style="font-size:12px; color:#fde68a; font-weight:700; margin-bottom:4px;">نظام المتابعة الإلكترونية الموحد</div>
+        <h2>تسجيل الدخول إلى بوابة الشعبة</h2>
+      </div>
+
+      <div class="role-grid">
+        <button type="button" class="role-btn active" data-role="student">🎓 طالب</button>
+        <button type="button" class="role-btn" data-role="monitor">🛡️ المراقب</button>
+        <button type="button" class="role-btn" data-role="teacher">👨‍🏫 مدرّس</button>
+        <button type="button" class="role-btn" data-role="admin">🏛️ المدير / المعاون</button>
+      </div>
+
+      <label for="secretCodeInput" class="input-label">أدخل الكود الخاص بك:</label>
+      <input id="secretCodeInput" class="code-field num" type="text" placeholder="أدخل الكود هنا" autocomplete="off" />
+      <button id="enterPortalBtn" class="btn-primary-navy" type="button">دخول إلى البوابة ←</button>
+      <div id="loginError" class="err-box"></div>
+    </section>
+
+    <section id="portalWorkspace">
+      <div id="monitorQuickNav" class="quick-nav-box">
+        <div class="quick-nav-title">🛡️ تنقل المراقب السريع</div>
+        <div class="quick-nav-grid">
+          <button id="quickEditorBtn" class="btn-gold" type="button">✏️ لوحة الكتابة والتحرير</button>
+          <button id="quickGeneralBtn" class="btn-nav-dark" type="button">👥 سجل الشعبة العام</button>
+          <button id="quickAsStudentBtn" class="btn-nav-dark" type="button">🎓 سجلي كطالب</button>
+          <button id="quickCodesBtn" class="btn-nav-dark" type="button">🔑 دليل الكودات السرية</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="user-card">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <div id="userAvatar" class="avatar-box">🎓</div>
+            <div>
+              <div id="sessionGreeting" style="font-size:20px; font-weight:900;"></div>
+              <div id="sessionRoleBadge" class="role-badge"></div>
+              <div id="sessionDesc" class="section-sub"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="resetPortalBtn" class="btn-soft" type="button">استعادة الافتراضي</button>
+            <button id="logoutPortalBtn" class="btn-danger-soft" type="button">🚪 خروج</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="roleTabs" class="tab-bar"></div>
+
+      <!-- لوحة المدرس -->
+      <div id="teacherPanel" class="card" style="border:2px solid var(--navy);">
+        <div id="teacherGradesView">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon">📝</div>
+              <div>
+                <div id="teacherGradesTitle" class="section-title">الدرجات والمستوى اليومي</div>
+                <div class="section-sub">رصد درجات طلاب الشعبة (48 طالباً) وتقييم المستوى اليومي لمادتك</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="teacherPeriodSelect">الفترة الامتحانية</label>
+              <select id="teacherPeriodSelect">
+                <option value="m1">الفصل الأول — الشهر الأول</option>
+                <option value="m2">الفصل الأول — الشهر الثاني</option>
+                <option value="mid">نصف السنة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="teacherMaxScore">الدرجة العظمى الموحدة للفترة</label>
+              <input id="teacherMaxScore" type="number" class="num" value="100" min="1" max="200" />
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>اسم الطالب</th>
+                  <th>الدرجة الفعلية</th>
+                  <th>التقييم اليومي</th>
+                </tr>
+              </thead>
+              <tbody id="teacherStudentsBody"></tbody>
+            </table>
+          </div>
+          <button id="saveTeacherGradesBtn" class="btn-primary-navy" style="width:auto; padding:10px 20px;" type="button">حفظ درجات المادة</button>
+        </div>
+
+        <div id="teacherHwView" style="display:none;">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon">📚</div>
+              <div>
+                <div id="teacherHwTitle" class="section-title">إضافة واجب أو تحضير يومي</div>
+                <div class="section-sub">نشر واجب أو تحضير جديد لمادتك</div>
+              </div>
+            </div>
+          </div>
+          <form id="teacherHwForm">
+            <div class="field" style="margin-bottom:10px;">
+              <label for="teacherHwSubject">المادة الدراسية</label>
+              <input id="teacherHwSubject" type="text" readonly />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="teacherHwDue">موعد التسليم</label>
+              <input id="teacherHwDue" type="text" placeholder="مثال: التسليم: الدرس القادم / يوم غد" required />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="teacherHwText">التحضير / الواجب المطلوب</label>
+              <input id="teacherHwText" type="text" placeholder="اكتب تفاصيل الواجب أو التحضير اليومي هنا..." required />
+            </div>
+            <button type="submit" class="btn-green">+ نشر الواجب للطلاب</button>
+          </form>
+          <div id="teacherHwList" style="margin-top:14px;"></div>
+        </div>
+
+        <div id="teacherExamView" style="display:none;">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon">⏳</div>
+              <div>
+                <div id="teacherExamTitle" class="section-title">تحديد الامتحان القادم</div>
+                <div class="section-sub">تحديد تفاصيل وموعد الامتحان القادم لمادتك</div>
+              </div>
+            </div>
+          </div>
+          <form id="teacherExamForm">
+            <div class="field" style="margin-bottom:10px;">
+              <label for="teacherExamSubject">المادة الدراسية</label>
+              <input id="teacherExamSubject" type="text" readonly />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="teacherExamTitleInp">عنوان الامتحان</label>
+              <input id="teacherExamTitleInp" type="text" placeholder="مثال: الشهر الأول / امتحان يومي" required />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="teacherExamDateInp">التاريخ والوقت</label>
+              <input id="teacherExamDateInp" type="text" placeholder="مثال: الأحد 2026/12/06 — الساعة 9:00 صباحاً" required />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="teacherExamDetailsInp">تفاصيل المادة المشمولة</label>
+              <input id="teacherExamDetailsInp" type="text" placeholder="مثال: الفصل الأول بالكامل + حل أسئلة الفصل" />
+            </div>
+            <button type="submit" class="btn-primary-navy" style="width:auto; padding:10px 20px;">حفظ وتفعيل الامتحان القادم</button>
+          </form>
+          <div id="teacherExamSummary" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- لوحة المدير / المعاون -->
+      <div id="adminPanel" class="card" style="border:2px solid var(--navy);">
+        <div id="adminNoticesView">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon">📢</div>
+              <div>
+                <div class="section-title">نشر تبليغ إداري جديد</div>
+                <div class="section-sub">إضافة وتعديل التبليغات الإدارية الخاصة بالشعبة</div>
+              </div>
+            </div>
+          </div>
+          <form id="adminNoticeForm">
+            <div class="field" style="margin-bottom:10px;">
+              <label for="adminNoticeTitle">عنوان التبليغ</label>
+              <input id="adminNoticeTitle" type="text" placeholder="مثال: تنبيه إداري لطلاب الرابع العلمي (ب)" required />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="adminNoticeTag">التاريخ / الوسم</label>
+              <input id="adminNoticeTag" type="text" value="اليوم" required />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="adminNoticeBody">نص التبليغ الإداري</label>
+              <textarea id="adminNoticeBody" rows="3" placeholder="اكتب تفاصيل التبليغ الإداري هنا..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary-navy" style="width:auto; padding:10px 20px;">نشر التبليغ الإداري</button>
+          </form>
+          <div id="adminNoticesList" style="margin-top:14px;"></div>
+        </div>
+
+        <div id="adminScheduleView" style="display:none;">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon">📅</div>
+              <div>
+                <div class="section-title">إضافة وتعديل الجدول اليومي للدروس</div>
+                <div class="section-sub">عدّل حصص الأسبوع من الأحد إلى الخميس ثم اضغط حفظ</div>
+              </div>
+            </div>
+            <button id="saveAdminScheduleBtn" class="btn-primary-navy" style="width:auto; background:#4f46e5; padding:9px 16px;" type="button">✓ حفظ الجدول اليومي</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الحصة / اليوم</th>
+                  <th>الأحد</th>
+                  <th>الاثنين</th>
+                  <th>الثلاثاء</th>
+                  <th>الأربعاء</th>
+                  <th>الخميس</th>
+                </tr>
+              </thead>
+              <tbody id="adminScheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="adminExamView" style="display:none;">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon">⏳</div>
+              <div>
+                <div class="section-title">تحديد وتعديل الامتحان القادم</div>
+                <div class="section-sub">تحديد موعد ومادة الامتحان القادم للشعبة</div>
+              </div>
+            </div>
+          </div>
+          <form id="adminExamForm">
+            <div class="field" style="margin-bottom:10px;">
+              <label for="adminExamSubjectSel">المادة الدراسية</label>
+              <select id="adminExamSubjectSel"></select>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="adminExamTitleInp">عنوان الامتحان / الفصول</label>
+              <input id="adminExamTitleInp" type="text" placeholder="مثال: امتحان نصف السنة / الشهر الأول" required />
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="adminExamDateInp">التاريخ والوقت</label>
+              <input id="adminExamDateInp" type="text" placeholder="مثال: الثلاثاء 2026/12/08 — الساعة 8:30 صباحاً" required />
+            </div>
+            <div class="field" style="margin-bottom:12px;">
+              <label for="adminExamDetailsInp">تفاصيل المادة المشمولة</label>
+              <input id="adminExamDetailsInp" type="text" placeholder="مثال: الفصل الأول بالكامل + حل أسئلة الفصل" />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn-primary-navy" style="width:auto; padding:10px 18px;">✓ حفظ وتفعيل الامتحان القادم</button>
+              <button id="clearExamBtn" type="button" class="btn-danger-soft">تفريغ الامتحان</button>
+            </div>
+          </form>
+          <div id="adminExamSummary" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- لوحة تحرير المراقب -->
+      <div id="monitorEditorPanel" class="card" style="border:2px solid var(--gold);">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-icon">✏️</div>
+            <div>
+              <div class="section-title">لوحة تحرير المراقب</div>
+              <div class="section-sub">إدارة الجدول الأسبوعي، رصد الدرجات، وتحديث متابعة الشعبة</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid var(--line);">
+          <div class="section-head">
+            <div>
+              <div style="font-weight:900; font-size:15px;">1. الجدول الأسبوعي للدروس</div>
+              <div class="section-sub">اكتب اسم المادة في كل خانة مباشرة ثم اضغط (حفظ الجدول الأسبوعي)</div>
+            </div>
+            <button id="saveMonitorScheduleBtn" class="btn-primary-navy" style="width:auto; background:#4f46e5; padding:9px 16px;" type="button">✓ حفظ الجدول الأسبوعي</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الحصة / اليوم</th>
+                  <th>الأحد</th>
+                  <th>الاثنين</th>
+                  <th>الثلاثاء</th>
+                  <th>الأربعاء</th>
+                  <th>الخميس</th>
+                </tr>
+              </thead>
+              <tbody id="monitorScheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form id="monitorGradeForm" style="margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line);">
+          <div style="font-weight:900; margin-bottom:8px;">رصد / تحديث درجة طالب (من 100)</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="monSelStudent">الطالب</label>
+              <select id="monSelStudent"></select>
+            </div>
+            <div class="field">
+              <label for="monSelSubject">المادة</label>
+              <select id="monSelSubject"></select>
+            </div>
+            <div class="field">
+              <label for="monSelTerm">الفترة</label>
+              <select id="monSelTerm">
+                <option value="m1">ف1 شهر 1</option>
+                <option value="m2">ف1 شهر 2</option>
+                <option value="mid">نصف السنة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="monInpScore">الدرجة</label>
+              <input id="monInpScore" type="number" class="num" min="0" max="100" step="0.5" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary-navy" style="width:auto; padding:9px 18px;">حفظ الدرجة</button>
+        </form>
+
+        <div class="form-grid">
+          <form id="monNoticeForm">
+            <div style="font-weight:800; margin-bottom:6px;">إضافة تنبيه صفي</div>
+            <div class="field" style="margin-bottom:8px;">
+              <input id="monNoticeInput" type="text" placeholder="اكتب التنبيه..." required />
+            </div>
+            <button type="submit" class="btn-soft">حفظ التنبيه</button>
+          </form>
+
+          <form id="monHwForm">
+            <div style="font-weight:800; margin-bottom:6px;">إضافة متابعة يومية</div>
+            <div class="field" style="margin-bottom:8px;">
+              <input id="monHwInput" type="text" placeholder="اكتب الملاحظة أو المتابعة..." required />
+            </div>
+            <button type="submit" class="btn-soft">حفظ المتابعة</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- دليل الكودات السرية -->
+      <div id="secretCodesSection" class="card" style="border:2px solid var(--gold);">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-icon">🔑</div>
+            <div>
+              <div class="section-title">دليل الكودات السرية المعتمد</div>
+              <div class="section-sub">كودات الإدارة، المدرسين العشرة، المراقب، والطلاب الـ 48</div>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>الصفة / المادة</th>
+                <th>الاسم</th>
+                <th>الكود السري</th>
+              </tr>
+            </thead>
+            <tbody id="staffCodesBody"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم الكامل للطالب</th>
+                <th>#</th>
+                <th>الكود السري</th>
+              </tr>
+            </thead>
+            <tbody id="studentCodesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- عرض الطالب -->
+      <div id="studentViewCard" class="card">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <div class="section-icon">🎓</div>
+            <div>
+              <div class="section-title">ملف المتابعة الخاص بالطالب</div>
+              <div class="section-sub">البيانات المسجلة لك في الصف الرابع العلمي — شعبة (ب)</div>
+            </div>
+          </div>
+        </div>
+        <div id="studentProfileBox" class="empty-box"></div>
+      </div>
+    </section>
+
+    <footer class="footer-card">
+      <div class="footer-main">إنجاز المراقب: حسن مجتبى محمد علي يحيى</div>
+      <div class="footer-sub">ثانوية المتفوقين الأولى للبنين في محافظة النجف الأشرف — الصف الرابع العلمي (شعبة ب)</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mutafawiqeen_1st_najaf_4b_clean_roles_v1';
+      const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
+      const LESSONS = ['الدرس الأول', 'الدرس الثاني', 'الدرس الثالث', 'الدرس الرابع', 'الدرس الخامس', 'الدرس السادس'];
+
+      const SUBJECT_TEACHERS = [
+        { subject: 'التربية الإسلامية', teacher: 'أستاذ طه', code: 'TCHISL47' },
+        { subject: 'اللغة العربية', teacher: 'ست نوال', code: 'TCHARB83' },
+        { subject: 'اللغة الإنكليزية', teacher: 'ست إكرام', code: 'TCHENG29' },
+        { subject: 'اللغة الفرنسية', teacher: 'أستاذ ليث', code: 'TCHFRN64' },
+        { subject: 'الرياضيات', teacher: 'أستاذ عدي', code: 'TCHMTH91' },
+        { subject: 'الكيمياء', teacher: 'ست فاتن', code: 'TCHCHM52' },
+        { subject: 'الفيزياء', teacher: 'أستاذ مخلد', code: 'TCHPHY38' },
+        { subject: 'الأحياء', teacher: 'أستاذ عمار', code: 'TCHBI075' },
+        { subject: 'الحاسوب', teacher: 'أستاذ ذو الفقار', code: 'TCHCMP16' },
+        { subject: 'جرائم حزب البعث', teacher: 'أستاذ أمير', code: 'TCHBTH84' }
+      ];
+
+      const SUBJECTS = SUBJECT_TEACHERS.map((x) => x.subject);
+
+      const ADMIN_USERS = [
+        { code: 'DIR2026', name: 'أستاذ حيدر', role: 'admin', label: 'مدير المدرسة' },
+        { code: 'AST2026', name: 'أستاذ محمد', role: 'admin', label: 'معاون المدير' }
+      ];
+
+      const STUDENTS = [
+        { id: 1, name: 'احمد زكي حسن منصور', code: 'STA4829', role: 'student' },
+        { id: 2, name: 'احمد شهاب احمد محمد', code: 'STA9153', role: 'student' },
+        { id: 3, name: 'ادم أسامة احمد عبد السادة', code: 'STA3674', role: 'student' },
+        { id: 4, name: 'احمد عمار محمد محمد جابر', code: 'STA8206', role: 'student' },
+        { id: 5, name: 'احمد ظافر عامر عبد', code: 'STA5941', role: 'student' },
+        { id: 6, name: 'جعفر علي حسين بتور', code: 'STJ2785', role: 'student' },
+        { id: 7, name: 'حسن عقيل عبد الرحيم حسين', code: 'STH6418', role: 'student' },
+        { id: 8, name: 'حسن علي كريم حسين', code: 'STH8392', role: 'student' },
+        { id: 9, name: 'حسن مجتبی محمد علي يحيى', code: 'STH5073', role: 'monitor' },
+        { id: 10, name: 'حسين حيدر علي حسين', code: 'STH9461', role: 'student' },
+        { id: 11, name: 'علي الرضا احمد مهدي خضر', code: 'STH1837', role: 'student' },
+        { id: 12, name: 'حسين علي قدوس حرج', code: 'STH7250', role: 'student' },
+        { id: 13, name: 'حسين علي طاهر محسن', code: 'STH4196', role: 'student' },
+        { id: 14, name: 'زيد صلاح مهدي شياع', code: 'STZ6823', role: 'student' },
+        { id: 15, name: 'حيدر محمد باقر امین', code: 'STS3917', role: 'student' },
+        { id: 16, name: 'عبد الله علي جواد كاظم', code: 'STA7548', role: 'student' },
+        { id: 17, name: 'سيف علاء عبد الحافظ محمد', code: 'STA2094', role: 'student' },
+        { id: 18, name: 'عقيل واثب علي حسين', code: 'STA6371', role: 'student' },
+        { id: 19, name: 'عبد الله وضاح مهدي محمدجواد', code: 'STA8825', role: 'student' },
+        { id: 20, name: 'علي احمد عبد ناهي', code: 'STA1469', role: 'student' },
+        { id: 21, name: 'محمد علاء كريم كاظم', code: 'STA5280', role: 'student' },
+        { id: 22, name: 'علي حسن سعد جبر', code: 'STA9732', role: 'student' },
+        { id: 23, name: 'علي الرضا رحمن جلاب عباس', code: 'STA3108', role: 'student' },
+        { id: 24, name: 'علي عباس عبد الحمزة كاظم', code: 'STA6954', role: 'student' },
+        { id: 25, name: 'علي عباس عصفور لفته', code: 'STA4512', role: 'student' },
+        { id: 26, name: 'ليث امير كريم حمادة', code: 'STL8067', role: 'student' },
+        { id: 27, name: 'محمد حسنين محسن عبد', code: 'STM7635', role: 'student' },
+        { id: 28, name: 'محمد حيدر راضي منعم', code: 'STM5189', role: 'student' },
+        { id: 29, name: 'محمد سيف صلاح مهدي', code: 'STM9304', role: 'student' },
+        { id: 30, name: 'طالب #30', code: 'STM1746', role: 'student' },
+        { id: 31, name: 'محمد علي مهدي علي', code: 'STM6820', role: 'student' },
+        { id: 32, name: 'محمدرضا حامد نعيمة مطير', code: 'STM4058', role: 'student' },
+        { id: 33, name: 'محمدرضا بلاسم جاسم محمد', code: 'STM8513', role: 'student' },
+        { id: 34, name: 'محمدرضا نهاد حبيب مطلك', code: 'STM3279', role: 'student' },
+        { id: 35, name: 'محمد علي حازم محمد طاهر', code: 'STM7902', role: 'student' },
+        { id: 36, name: 'محمد صادق علي ثامر محمد', code: 'STM5647', role: 'student' },
+        { id: 37, name: 'مصطفى أنور عبد هاشم', code: 'STM2984', role: 'student' },
+        { id: 38, name: 'مصطفى احمد حسین محمد', code: 'STM6139', role: 'student' },
+        { id: 39, name: 'محمد حسین صلاح مظلوم راشد', code: 'STM9821', role: 'student' },
+        { id: 40, name: 'مصطفى مضر جاسم محمد', code: 'STM4765', role: 'student' },
+        { id: 41, name: 'منتظر حيدر عبدالله دريول', code: 'STM8310', role: 'student' },
+        { id: 42, name: 'مهدي بهاء مهدي علي', code: 'STM1592', role: 'student' },
+        { id: 43, name: 'مهدي محمد عبد الحسين نعمة', code: 'STM7046', role: 'student' },
+        { id: 44, name: 'مهدي منتظر محمد كاظم محمد علي', code: 'STM3851', role: 'student' },
+        { id: 45, name: 'میثم محمد عبد السلام جبار', code: 'STM9428', role: 'student' },
+        { id: 46, name: 'ياسر احمد صالح هادي', code: 'STY2673', role: 'student' },
+        { id: 47, name: 'يوسف سعد مكي كاظم', code: 'STY6905', role: 'student' },
+        { id: 48, name: 'الحسن الأعظم حسين قاسم حميدي', code: 'STA5419', role: 'student' }
+      ];
+
+      function buildInitialState() {
+        const studentGrades = {};
+        const schedule = {};
+
+        STUDENTS.forEach((st) => {
+          studentGrades[st.code] = {};
+          SUBJECTS.forEach((sub) => {
+            studentGrades[st.code][sub] = { m1: null, m2: null, mid: null, dailyNote: '' };
+          });
+        });
+
+        LESSONS.forEach((lesson) => {
+          schedule[lesson] = {
+            'الأحد': '',
+            'الاثنين': '',
+            'الثلاثاء': '',
+            'الأربعاء': '',
+            'الخميس': ''
+          };
+        });
+
+        return {
+          studentGrades,
+          schedule,
+          upcomingExam: null,
+          notices: [],
+          homework: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const init = buildInitialState();
+            saveState(init);
+            return init;
+          }
+          const parsed = JSON.parse(raw);
+          const base = buildInitialState();
+          return {
+            studentGrades: parsed.studentGrades || base.studentGrades,
+            schedule: Object.assign({}, base.schedule, parsed.schedule || {}),
+            upcomingExam: parsed.upcomingExam || null,
+            notices: Array.isArray(parsed.notices) ? parsed.notices : [],
+            homework: Array.isArray(parsed.homework) ? parsed.homework : []
+          };
+        } catch (err) {
+          return buildInitialState();
+        }
+      }
+
+      function saveState(next) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (err) {}
+      }
+
+      let state = loadState();
+      let activeUser = null;
+      let currentTab = 'default';
+      let viewAsStudentMode = false;
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function resolveUserByCode(raw) {
+        const clean = String(raw || '').trim().toUpperCase();
+        if (!clean) return null;
+
+        const adm = ADMIN_USERS.find((a) => a.code.toUpperCase() === clean);
+        if (adm) {
+          return {
+            code: adm.code,
+            name: adm.name,
+            role: 'admin',
+            badge: adm.label,
+            avatar: '🏛️',
+            desc: 'إدارة التبليغات الإدارية، الجدول اليومي للدروس، والامتحان القادم للشعبة'
+          };
+        }
+
+        const tch = SUBJECT_TEACHERS.find((t) => t.code.toUpperCase() === clean);
+        if (tch) {
+          return {
+            code: tch.code,
+            name: tch.teacher,
+            role: 'teacher',
+            subject: tch.subject,
+            badge: `مدرّس مادة: ${tch.subject}`,
+            avatar: '👨‍🏫',
+            desc: `رصد درجات وتقييم المستوى اليومي، واجبات المادة، والامتحان القادم لمادة ${tch.subject}`
+          };
+        }
+
+        const std = STUDENTS.find((s) => s.code.toUpperCase() === clean);
+        if (std) {
+          if (std.role === 'monitor') {
+            return {
+              code: std.code,
+              name: std.name,
+              role: 'monitor',
+              badge: 'مراقب الشعبة — الرابع العلمي (ب)',
+              avatar: '🛡️',
+              desc: 'لوحة تحرير المراقب، الجدول الأسبوعي، رصد الدرجات، ودليل الكودات السرية'
+            };
+          }
+          return {
+            code: std.code,
+            name: std.name,
+            role: 'student',
+            badge: 'طالب — الصف الرابع العلمي (شعبة ب)',
+            avatar: '🎓',
+            desc: 'حساب الطالب الخاص بالصف الرابع العلمي — شعبة (ب)'
+          };
+        }
+
+        return null;
+      }
+
+      function getEffectiveRole() {
+        if (!activeUser) return null;
+        if (activeUser.role === 'monitor' && viewAsStudentMode) return 'student';
+        return activeUser.role;
+      }
+
+      function renderRoleTabs() {
+        const tabsEl = document.getElementById('roleTabs');
+        const effRole = getEffectiveRole();
+
+        if (effRole === 'teacher') {
+          tabsEl.style.display = 'grid';
+          tabsEl.innerHTML = `
+            <button type="button" class="tab-btn ${currentTab === 'teacher_grades' ? 'active' : ''}" data-tab="teacher_grades">📝 الدرجات والمستوى اليومي</button>
+            <button type="button" class="tab-btn ${currentTab === 'teacher_hw' ? 'active' : ''}" data-tab="teacher_hw">📚 واجبات مادتي</button>
+            <button type="button" class="tab-btn ${currentTab === 'teacher_exam' ? 'active' : ''}" data-tab="teacher_exam">⏳ الامتحان القادم</button>
+          `;
+        } else if (effRole === 'admin') {
+          tabsEl.style.display = 'grid';
+          tabsEl.innerHTML = `
+            <button type="button" class="tab-btn ${currentTab === 'admin_notices' ? 'active' : ''}" data-tab="admin_notices">📢 التبليغات الإدارية</button>
+            <button type="button" class="tab-btn ${currentTab === 'admin_schedule' ? 'active' : ''}" data-tab="admin_schedule">📅 الجدول اليومي</button>
+            <button type="button" class="tab-btn ${currentTab === 'admin_exam' ? 'active' : ''}" data-tab="admin_exam">⏳ الامتحان القادم</button>
+          `;
+        } else {
+          tabsEl.style.display = 'none';
+          tabsEl.innerHTML = '';
+        }
+
+        tabsEl.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentTab = btn.getAttribute('data-tab');
+            renderWorkspace();
+          });
+        });
+      }
+
+      function renderTeacherPanel() {
+        const panel = document.getElementById('teacherPanel');
+        const effRole = getEffectiveRole();
+        if (effRole !== 'teacher') {
+          panel.style.display = 'none';
+          return;
+        }
+        panel.style.display = 'block';
+
+        const sub = activeUser.subject;
+        document.getElementById('teacherGradesTitle').textContent = `الدرجات والمستوى اليومي — مادة: ${sub}`;
+        document.getElementById('teacherHwTitle').textContent = `إضافة واجب أو تحضير يومي لمادة: ${sub}`;
+        document.getElementById('teacherExamTitle').textContent = `تحديد الامتحان القادم لمادة: ${sub}`;
+        document.getElementById('teacherHwSubject').value = sub;
+        document.getElementById('teacherExamSubject').value = sub;
+
+        document.getElementById('teacherGradesView').style.display = currentTab === 'teacher_grades' ? 'block' : 'none';
+        document.getElementById('teacherHwView').style.display = currentTab === 'teacher_hw' ? 'block' : 'none';
+        document.getElementById('teacherExamView').style.display = currentTab === 'teacher_exam' ? 'block' : 'none';
+
+        const period = document.getElementById('teacherPeriodSelect').value;
+        const tbody = document.getElementById('teacherStudentsBody');
+        tbody.innerHTML = STUDENTS.map((st) => {
+          const rec = (state.studentGrades[st.code] && state.studentGrades[st.code][sub]) || { m1: null, m2: null, mid: null, dailyNote: '' };
+          const curVal = rec[period] === null || rec[period] === undefined ? '' : rec[period];
+          return `
+            <tr data-student-code="${st.code}">
+              <td>${esc(st.name)}</td>
+              <td><input type="number" class="inline-grade-inp num t-score-inp" min="0" max="200" step="0.5" value="${esc(curVal)}" placeholder="—" /></td>
+              <td><input type="text" class="inline-grade-inp t-note-inp" style="width:140px;" value="${esc(rec.dailyNote || '')}" placeholder="ملاحظة / تقييم" /></td>
+            </tr>
+          `;
+        }).join('');
+
+        const subHw = state.homework.filter((h) => h.subject === sub);
+        document.getElementById('teacherHwList').innerHTML = subHw.length
+          ? subHw.map((h) => `<div class="item-card"><div style="font-weight:800;">${esc(h.text)}</div><div class="section-sub">${esc(h.due || '')}</div></div>`).join('')
+          : '';
+
+        const examBox = document.getElementById('teacherExamSummary');
+        if (state.upcomingExam && state.upcomingExam.subject === sub) {
+          examBox.innerHTML = `<div class="item-card"><div style="font-weight:900;">${esc(state.upcomingExam.title)} — ${esc(state.upcomingExam.date)}</div><div class="section-sub">${esc(state.upcomingExam.details || '')}</div></div>`;
+        } else {
+          examBox.innerHTML = '';
+        }
+      }
+
+      function renderAdminPanel() {
+        const panel = document.getElementById('adminPanel');
+        const effRole = getEffectiveRole();
+        if (effRole !== 'admin') {
+          panel.style.display = 'none';
+          return;
+        }
+        panel.style.display = 'block';
+
+        document.getElementById('adminNoticesView').style.display = currentTab === 'admin_notices' ? 'block' : 'none';
+        document.getElementById('adminScheduleView').style.display = currentTab === 'admin_schedule' ? 'block' : 'none';
+        document.getElementById('adminExamView').style.display = currentTab === 'admin_exam' ? 'block' : 'none';
+
+        const sel = document.getElementById('adminExamSubjectSel');
+        sel.innerHTML = SUBJECT_TEACHERS.map(
+          (item) => `<option value="${esc(item.subject)}">${esc(item.subject)} (${esc(item.teacher)})</option>`
+        ).join('');
+
+        const body = document.getElementById('adminScheduleBody');
+        body.innerHTML = LESSONS.map((lesson) => {
+          const row = state.schedule[lesson] || {};
+          return `
+            <tr data-lesson="${esc(lesson)}">
+              <td>${lesson}</td>
+              ${DAYS.map((d) => `<td><input type="text" class="sched-inp adm-sched-inp" data-day="${d}" value="${esc(row[d] || '')}" placeholder="اسم المادة" /></td>`).join('')}
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('adminNoticesList').innerHTML = state.notices.length
+          ? state.notices.map((n) => `<div class="item-card"><div style="font-weight:900;">${esc(n.title)} (${esc(n.tag)})</div><div class="section-sub">${esc(n.text)}</div></div>`).join('')
+          : '';
+
+        document.getElementById('adminExamSummary').innerHTML = state.upcomingExam
+          ? `<div class="item-card"><div style="font-weight:900;">${esc(state.upcomingExam.subject)} — ${esc(state.upcomingExam.title)}</div><div class="section-sub">${esc(state.upcomingExam.date)} ${state.upcomingExam.details ? '• ' + esc(state.upcomingExam.details) : ''}</div></div>`
+          : '';
+      }
+
+      function renderMonitorEditor() {
+        const panel = document.getElementById('monitorEditorPanel');
+        const effRole = getEffectiveRole();
+        if (effRole !== 'monitor' || currentTab !== 'monitor_editor') {
+          panel.style.display = 'none';
+          return;
+        }
+        panel.style.display = 'block';
+
+        const monSchedBody = document.getElementById('monitorScheduleBody');
+        monSchedBody.innerHTML = LESSONS.map((lesson) => {
+          const row = state.schedule[lesson] || {};
+          return `
+            <tr data-lesson="${esc(lesson)}">
+              <td>${lesson}</td>
+              ${DAYS.map((d) => `<td><input type="text" class="sched-inp mon-sched-inp" data-day="${d}" value="${esc(row[d] || '')}" placeholder="اسم المادة" /></td>`).join('')}
+            </tr>
+          `;
+        }).join('');
+
+        const monSelStudent = document.getElementById('monSelStudent');
+        monSelStudent.innerHTML = STUDENTS.map((s) => `<option value="${s.code}">${s.id} — ${esc(s.name)}</option>`).join('');
+
+        const subOpts = SUBJECTS.map((sub) => `<option value="${esc(sub)}">${esc(sub)}</option>`).join('');
+        document.getElementById('monSelSubject').innerHTML = subOpts;
+      }
+
+      function renderSecretCodes() {
+        const sec = document.getElementById('secretCodesSection');
+        const effRole = getEffectiveRole();
+        if (effRole !== 'monitor' || currentTab !== 'monitor_codes') {
+          sec.style.display = 'none';
+          return;
+        }
+        sec.style.display = 'block';
+
+        const staffRows = [
+          ...ADMIN_USERS.map((a) => `<tr><td>${esc(a.label)}</td><td>${esc(a.name)}</td><td class="num" style="font-weight:900;">${esc(a.code)}</td></tr>`),
+          ...SUBJECT_TEACHERS.map((t) => `<tr><td>${esc(t.subject)}</td><td>${esc(t.teacher)}</td><td class="num" style="font-weight:900;">${esc(t.code)}</td></tr>`)
+        ];
+        document.getElementById('staffCodesBody').innerHTML = staffRows.join('');
+
+        document.getElementById('studentCodesBody').innerHTML = STUDENTS.map(
+          (st) => `<tr><td>${esc(st.name)}</td><td class="num">${st.id}</td><td class="num" style="font-weight:900;">${esc(st.code)}</td></tr>`
+        ).join('');
+      }
+
+      function renderStudentView() {
+        const card = document.getElementById('studentViewCard');
+        const effRole = getEffectiveRole();
+        if (effRole !== 'student') {
+          card.style.display = 'none';
+          return;
+        }
+        card.style.display = 'block';
+        const stObj = STUDENTS.find((s) => s.code === activeUser.code) || STUDENTS.find((s) => s.role === 'monitor');
+        document.getElementById('studentProfileBox').innerHTML =
+          `الاسم: <strong>${esc(stObj ? stObj.name : activeUser.name)}</strong> | الكود: <strong class="num">${esc(activeUser.code)}</strong>`;
+      }
+
+      function renderWorkspace() {
+        if (!activeUser) return;
+        document.getElementById('loginCard').style.display = 'none';
+        document.getElementById('portalWorkspace').style.display = 'block';
+
+        const effRole = getEffectiveRole();
+        const isRealMonitor = activeUser.role === 'monitor';
+
+        document.getElementById('monitorQuickNav').style.display = isRealMonitor ? 'block' : 'none';
+        document.getElementById('resetPortalBtn').style.display = effRole !== 'student' ? 'inline-block' : 'none';
+
+        if (effRole === 'student' && isRealMonitor) {
+          document.getElementById('userAvatar').textContent = '🎓';
+          document.getElementById('sessionGreeting').textContent = `أهلاً بك ${activeUser.name} (عرض الطالب)`;
+          document.getElementById('sessionRoleBadge').textContent = 'طالب — الصف الرابع العلمي (شعبة ب)';
+          document.getElementById('sessionDesc').textContent = 'معاينة حساب الطالب';
+        } else {
+          document.getElementById('userAvatar').textContent = activeUser.avatar;
+          document.getElementById('sessionGreeting').textContent = `أهلاً بك ${activeUser.name}`;
+          document.getElementById('sessionRoleBadge').textContent = activeUser.badge;
+          document.getElementById('sessionDesc').textContent = activeUser.desc;
+        }
+
+        if (effRole === 'teacher' && !currentTab.startsWith('teacher_')) {
+          currentTab = 'teacher_grades';
+        } else if (effRole === 'admin' && !currentTab.startsWith('admin_')) {
+          currentTab = 'admin_notices';
+        }
+
+        renderRoleTabs();
+        renderTeacherPanel();
+        renderAdminPanel();
+        renderMonitorEditor();
+        renderSecretCodes();
+        renderStudentView();
+      }
+
+      document.querySelectorAll('.role-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.role-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('secretCodeInput').focus();
+        });
+      });
+
+      function doLogin() {
+        const raw = document.getElementById('secretCodeInput').value;
+        const err = document.getElementById('loginError');
+        const user = resolveUserByCode(raw);
+
+        if (!user) {
+          err.textContent = 'الكود المدخل غير صحيح. تأكد من كتابة الكود السري بشكل صحيح.';
+          err.style.display = 'block';
+          return;
+        }
+
+        err.style.display = 'none';
+        activeUser = user;
+        viewAsStudentMode = false;
+
+        if (user.role === 'teacher') currentTab = 'teacher_grades';
+        else if (user.role === 'admin') currentTab = 'admin_notices';
+        else currentTab = 'monitor_editor';
+
+        renderWorkspace();
+      }
+
+      document.getElementById('enterPortalBtn').addEventListener('click', doLogin);
+      document.getElementById('secretCodeInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          doLogin();
+        }
+      });
+
+      document.getElementById('logoutPortalBtn').addEventListener('click', () => {
+        activeUser = null;
+        viewAsStudentMode = false;
+        currentTab = 'default';
+        document.getElementById('secretCodeInput').value = '';
+        document.getElementById('portalWorkspace').style.display = 'none';
+        document.getElementById('loginCard').style.display = 'block';
+      });
+
+      document.getElementById('resetPortalBtn').addEventListener('click', () => {
+        if (getEffectiveRole() === 'student') return;
+        state = buildInitialState();
+        saveState(state);
+        renderWorkspace();
+      });
+
+      document.getElementById('quickEditorBtn').addEventListener('click', () => {
+        viewAsStudentMode = false;
+        currentTab = 'monitor_editor';
+        renderWorkspace();
+      });
+
+      document.getElementById('quickGeneralBtn').addEventListener('click', () => {
+        viewAsStudentMode = false;
+        currentTab = 'monitor_editor';
+        renderWorkspace();
+      });
+
+      document.getElementById('quickAsStudentBtn').addEventListener('click', () => {
+        viewAsStudentMode = !viewAsStudentMode;
+        currentTab = 'student_view';
+        renderWorkspace();
+      });
+
+      document.getElementById('quickCodesBtn').addEventListener('click', () => {
+        viewAsStudentMode = false;
+        currentTab = currentTab === 'monitor_codes' ? 'monitor_editor' : 'monitor_codes';
+        renderWorkspace();
+      });
+
+      document.getElementById('teacherPeriodSelect').addEventListener('change', renderTeacherPanel);
+
+      document.getElementById('saveTeacherGradesBtn').addEventListener('click', () => {
+        if (getEffectiveRole() !== 'teacher') return;
+        const sub = activeUser.subject;
+        const period = document.getElementById('teacherPeriodSelect').value;
+        const maxScore = Number(document.getElementById('teacherMaxScore').value) || 100;
+
+        document.querySelectorAll('#teacherStudentsBody tr').forEach((tr) => {
+          const stCode = tr.getAttribute('data-student-code');
+          const rawScore = tr.querySelector('.t-score-inp').value.trim();
+          const noteVal = tr.querySelector('.t-note-inp').value.trim();
+
+          if (!state.studentGrades[stCode]) state.studentGrades[stCode] = {};
+          if (!state.studentGrades[stCode][sub]) state.studentGrades[stCode][sub] = { m1: null, m2: null, mid: null, dailyNote: '' };
+
+          if (rawScore !== '') {
+            let num = Number(rawScore);
+            if (!Number.isNaN(num)) {
+              if (maxScore > 0 && maxScore !== 100) {
+                num = Number(((num / maxScore) * 100).toFixed(1));
+              }
+              state.studentGrades[stCode][sub][period] = Math.max(0, Math.min(100, num));
+            }
+          }
+          state.studentGrades[stCode][sub].dailyNote = noteVal;
+        });
+
+        saveState(state);
+        renderTeacherPanel();
+      });
+
+      document.getElementById('teacherHwForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'teacher') return;
+        const due = document.getElementById('teacherHwDue').value.trim();
+        const txt = document.getElementById('teacherHwText').value.trim();
+        if (!txt) return;
+        state.homework.unshift({
+          subject: activeUser.subject,
+          due,
+          text: txt,
+          by: `${activeUser.name} (${activeUser.subject})`
+        });
+        saveState(state);
+        document.getElementById('teacherHwDue').value = '';
+        document.getElementById('teacherHwText').value = '';
+        renderTeacherPanel();
+      });
+
+      document.getElementById('teacherExamForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'teacher') return;
+        const title = document.getElementById('teacherExamTitleInp').value.trim();
+        const date = document.getElementById('teacherExamDateInp').value.trim();
+        const details = document.getElementById('teacherExamDetailsInp').value.trim();
+        if (!title || !date) return;
+
+        state.upcomingExam = { subject: activeUser.subject, title, date, details };
+        saveState(state);
+        document.getElementById('teacherExamTitleInp').value = '';
+        document.getElementById('teacherExamDateInp').value = '';
+        document.getElementById('teacherExamDetailsInp').value = '';
+        renderTeacherPanel();
+      });
+
+      document.getElementById('adminNoticeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'admin') return;
+        const title = document.getElementById('adminNoticeTitle').value.trim();
+        const tag = document.getElementById('adminNoticeTag').value.trim() || 'اليوم';
+        const body = document.getElementById('adminNoticeBody').value.trim();
+        if (!title || !body) return;
+
+        state.notices.unshift({ title, tag, text: body, by: activeUser.name });
+        saveState(state);
+        document.getElementById('adminNoticeTitle').value = '';
+        document.getElementById('adminNoticeBody').value = '';
+        renderAdminPanel();
+      });
+
+      function readScheduleFromInputs(selector) {
+        document.querySelectorAll(selector).forEach((tr) => {
+          const lesson = tr.getAttribute('data-lesson');
+          if (!state.schedule[lesson]) state.schedule[lesson] = {};
+          tr.querySelectorAll('input[data-day]').forEach((inp) => {
+            const day = inp.getAttribute('data-day');
+            state.schedule[lesson][day] = inp.value.trim();
+          });
+        });
+        saveState(state);
+      }
+
+      document.getElementById('saveAdminScheduleBtn').addEventListener('click', () => {
+        if (getEffectiveRole() !== 'admin') return;
+        readScheduleFromInputs('#adminScheduleBody tr');
+        renderAdminPanel();
+      });
+
+      document.getElementById('saveMonitorScheduleBtn').addEventListener('click', () => {
+        if (getEffectiveRole() !== 'monitor') return;
+        readScheduleFromInputs('#monitorScheduleBody tr');
+        renderMonitorEditor();
+      });
+
+      document.getElementById('adminExamForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'admin') return;
+        const sub = document.getElementById('adminExamSubjectSel').value;
+        const title = document.getElementById('adminExamTitleInp').value.trim();
+        const date = document.getElementById('adminExamDateInp').value.trim();
+        const details = document.getElementById('adminExamDetailsInp').value.trim();
+        if (!title || !date) return;
+
+        state.upcomingExam = { subject: sub, title, date, details };
+        saveState(state);
+        document.getElementById('adminExamTitleInp').value = '';
+        document.getElementById('adminExamDateInp').value = '';
+        document.getElementById('adminExamDetailsInp').value = '';
+        renderAdminPanel();
+      });
+
+      document.getElementById('clearExamBtn').addEventListener('click', () => {
+        if (getEffectiveRole() !== 'admin') return;
+        state.upcomingExam = null;
+        saveState(state);
+        renderAdminPanel();
+      });
+
+      document.getElementById('monitorGradeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'monitor') return;
+        const stCode = document.getElementById('monSelStudent').value;
+        const sub = document.getElementById('monSelSubject').value;
+        const term = document.getElementById('monSelTerm').value;
+        const score = Number(document.getElementById('monInpScore').value);
+        if (Number.isNaN(score) || score < 0 || score > 100) return;
+
+        if (!state.studentGrades[stCode]) state.studentGrades[stCode] = {};
+        if (!state.studentGrades[stCode][sub]) state.studentGrades[stCode][sub] = { m1: null, m2: null, mid: null, dailyNote: '' };
+        state.studentGrades[stCode][sub][term] = score;
+        saveState(state);
+        document.getElementById('monInpScore').value = '';
+      });
+
+      document.getElementById('monNoticeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'monitor') return;
+        const txt = document.getElementById('monNoticeInput').value.trim();
+        if (!txt) return;
+        state.notices.unshift({ title: 'تنبيه الشعبة', tag: 'اليوم', text: txt, by: activeUser.name });
+        saveState(state);
+        document.getElementById('monNoticeInput').value = '';
+      });
+
+      document.getElementById('monHwForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (getEffectiveRole() !== 'monitor') return;
+        const txt = document.getElementById('monHwInput').value.trim();
+        if (!txt) return;
+        state.homework.unshift({ subject: 'متابعة الشعبة', due: '', text: txt, by: activeUser.name });
+        saveState(state);
+        document.getElementById('monHwInput').value = '';
+      });
+    })();
+  </script>
+</body>
+</html>
